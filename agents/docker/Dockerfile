@@ -25,6 +25,9 @@ RUN apt-get update \
 ARG DOCKER_GID=999
 
 RUN groupadd --non-unique --gid "${DOCKER_GID}" docker \
-    && usermod -aG docker jenkins
+    && usermod -aG docker jenkins \
+    && install -d -o jenkins -g jenkins /home/jenkins/agent
 
 USER jenkins
+
+WORKDIR /home/jenkins/agent

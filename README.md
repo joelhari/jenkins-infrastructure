@@ -37,6 +37,9 @@ Next we must configure the Docker cloud agents required to build, test, and depl
         && cd .. \
         && docker image ls jenkins-docker-agent-*
     ```
+    Each agent image explicitly creates `/home/jenkins/agent` and assigns it to
+    the `jenkins` user. This path must match the **Remote File System Root** in
+    the Docker agent template.
     The output should look like this, confirming that the images were built successfully:
     ```terminal
     IMAGE                             ID             DISK USAGE   CONTENT SIZE   EXTRA

@@ -9,4 +9,8 @@ RUN apt-get update \
     && apt-get install -y nodejs \
     && rm -rf /var/lib/apt/lists/* /tmp/node-setup.sh
 
+RUN install -d -o jenkins -g jenkins /home/jenkins/agent
+
 USER jenkins
+
+WORKDIR /home/jenkins/agent
